@@ -1,0 +1,27 @@
+default_install_hook_types: [pre-commit, pre-push]
+
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: Ruff lint
+        entry: env UV_CACHE_DIR=.cache/uv uv run ruff check --fix
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: Ruff format
+        entry: env UV_CACHE_DIR=.cache/uv uv run ruff format
+        language: system
+        types: [python]
+      - id: mypy
+        name: mypy
+        entry: env UV_CACHE_DIR=.cache/uv uv run mypy
+        language: system
+        pass_filenames: false
+        types: [python]
+      - id: pytest
+        name: pytest
+        entry: env UV_CACHE_DIR=.cache/uv uv run pytest
+        language: system
+        pass_filenames: false
+        stages: [pre-push]

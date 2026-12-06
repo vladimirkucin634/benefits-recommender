@@ -1,7 +1,18 @@
 # Byte-compiled / optimized / DLL files
 __pycache__/
+/data/
 *.py[codz]
 *$py.class
+
+# Local parser state and interrupted downloads
+*.sqlite3
+*.sqlite3-*
+*.part
+
+# OS and editor metadata
+.DS_Store
+.idea/
+.vscode/
 
 # C extensions
 *.so
@@ -151,6 +162,8 @@ activemq-data/
 
 # Environments
 .env
+.env.*
+!.env.example
 .envrc
 .venv
 env/

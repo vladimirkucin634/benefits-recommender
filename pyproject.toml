@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "benefits-recommender"
+version = "0.1.0"
+description = "Service for collecting legal acts and recommending benefits"
+requires-python = ">=3.9"
+dependencies = [
+    "python-dotenv>=1,<2",
+    "pyyaml>=6,<7",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.15,<2",
+    "pre-commit",
+    "pytest",
+    "pytest-cov",
+    "ruff",
+    "types-pyyaml",
+]
+
+[project.scripts]
+pravo-download = "benefits_recommender.parsers.pravo.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"benefits_recommender.parsers.pravo" = ["profiles/*.yaml"]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 88
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "RUF", "SIM", "UP"]
+ignore = [
+    # Keep annotations importable by tooling running without postponed evaluation.
+    "UP006",
+    "UP035",
+    "UP045",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["RUF001", "SIM117"]
+
+[tool.mypy]
+python_version = "3.9"
+strict = true
+files = ["src"]
+pretty = true
+show_error_codes = true
+warn_unreachable = true
+
+[tool.pytest.ini_options]
+addopts = [
+    "--strict-config",
+    "--strict-markers",
+    "--cov=benefits_recommender",
+    "--cov-report=term-missing:skip-covered",
+    "--cov-report=xml",
+    "--cov-fail-under=65",
+]
+testpaths = ["tests"]
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+branch = true
+source = ["benefits_recommender"]
+
+[tool.coverage.report]
+exclude_also = [
+    "if TYPE_CHECKING:",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+]

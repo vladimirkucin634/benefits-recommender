@@ -1,0 +1,86 @@
+name: moscow_benefits
+min_score: 5
+
+rules:
+  benefit_phrases:
+    - меры социальной поддержки
+    - мер социальной поддержки
+    - мерах социальной поддержки
+    - социальная поддержка
+    - социальной поддержки
+    - социальной поддержке
+    - социальная выплата
+    - ежемесячная денежная выплата
+    - единовременная выплата
+    - пособие
+    - компенсация расходов
+    - субсидия
+    - льготы
+    - материальная помощь
+    - бесплатное предоставление
+  recipient_phrases:
+    - многодетная семья
+    - многодетные семьи
+    - многодетных семей
+    - малоимущая семья
+    - малоимущие граждане
+    - ребенок-инвалид
+    - дети-инвалиды
+    - инвалид
+    - ветеран
+    - пенсионер
+    - ребенок-сирота
+    - дети-сироты
+    - участник специальной военной операции
+    - беременная женщина
+    - молодой специалист
+  amendment_phrases:
+    - о внесении изменений
+    - о внесении изменения
+    - об индексации
+  negative_phrases:
+    - юридические лица
+    - юридическими лицами
+    - инвестиционный проект
+    - особая экономическая зона
+    - межбюджетные трансферты
+    - бюджетные ассигнования
+
+jurisdictions:
+  federal:
+    level: federal
+    source: pravo
+    enabled: true
+    query:
+      blocks: [president, government, federal_authorities]
+
+  moscow_oblast:
+    level: regional
+    source: pravo
+    enabled: true
+    query:
+      blocks: [subjects]
+      categories: [vogv, iogv]
+      authority_name_patterns:
+        - '^Московская область$'
+        - 'Московской области\s*$'
+
+  moscow_city:
+    level: regional
+    source: mos_ru
+    enabled: false
+    source_url: https://www.mos.ru/authority/documents/
+    note: Нужен отдельный коннектор к официальным документам Москвы.
+
+  moscow_municipal:
+    level: municipal
+    source: moscow_municipal_bulletin
+    enabled: false
+    source_url: https://amom-mmv.ru/
+    note: Официальные акты муниципальных образований города Москвы.
+
+  moscow_oblast_municipal:
+    level: municipal
+    source: moscow_oblast_municipal_register
+    enabled: false
+    note: Нужен отдельный коннектор к регистру и официальным сайтам округов.
